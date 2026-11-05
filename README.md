@@ -2116,7 +2116,7 @@ If the installation fails, set the SMBIOS to `MacBookPro16,1`. After the install
 
 - Install all available updates using "Software Update" in System Settings.
 
-Now we need to patch the GPU in order to have graphics acceleration in macOS Sonoma, we will use [OpenCore Legacy Patcher 3.0.0 Rc5](https://github.com/dortania/OpenCore-Legacy-Patcher/) for that.
+Now we need to patch the GPU in order to have graphics acceleration and sound in macOS Tahoe, we will use [OpenCore Legacy Patcher 3.0.0 Rc5](https://github.com/dortania/OpenCore-Legacy-Patcher/) for that.
 
 - Download the latest version of [OpenCore Legacy Patcher 3.0.0 Rc5](https://github.com/dortania/OpenCore-Legacy-Patcher/releases).
 
