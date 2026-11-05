@@ -297,7 +297,7 @@ It should work and your Acer E5-571-30k3  should boot and operate correctly. **A
 > #### Video and Audio
 | Feature                              | Status | Dependency          | Remarks                      |
 | :----------------------------------- | ------ | ------------------- | ---------------------------- |
-| Full Graphics Accleration            | ✅ | `WhateverGreen.kext` | OCLP 2.4.1 is need from Ventura to Sequoia and no graphic accel from Tiger to ML |
+| Full Graphics Accleration            | ✅ | `WhateverGreen.kext` | OCLP is need from Ventura to Tahoe and no graphic accel from Tiger to ML |
 | Audio Output (Front/Back)            | ✅ | `SSDT-HPET.aml`, `AppleALC.kext` with Layout ID = 15 and `VoodooHDA-FAT.kext` |  |
 | Audio Input (Front/Back)             | ✅ | `SSDT-HPET.aml`, `AppleALC.kext` with Layout ID = 15 and `VoodooHDA-FAT.kext` |  |
 | Internal Speaker                     | ✅ | `SSDT-HPET.aml`, `AppleALC.kext` with Layout ID = 15 and `VoodooHDA-FAT.kext` |  |
