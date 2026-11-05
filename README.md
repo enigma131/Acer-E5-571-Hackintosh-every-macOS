@@ -78,13 +78,13 @@ OpenCore-based EFI for Acer E5-571-30k3 (Haswell)
 
 I was inspired to create this project while preparing macOS installers, from **Mac OS X Tiger 10.4** to **macOS Tahoe 26**, on an external hard drive. I wanted to test each installer and make sure they worked properly.
 
-I still wanted to test older Mac OS X versions, then I found this [repository](https://github.com/HJebbour/HP-ProDesk-400-G1-Hackintosh-every-macOS/) about running all Intel-based macOS releases on a single computer. That project motivated me to try something similar, I had a suitable machine available: an **Acer E5-571-30k3** based on Haswell hardware.
+I still wanted to test older Mac OS X versions, then I found this [repository](https://github.com/HJebbour/HP-ProDesk-400-G1-Hackintosh-every-macOS/) about running all Intel-based macOS releases on a single computer. That project motivated me to try something similar, I had a suitable machine available: an **Acer E5-571-30k3** based on Haswell hardware.  
 
 From that point, the real fun began. The goal was to build a Hackintosh capable of running every Intel-based Mac OS X and macOS version, from **Mac OS X Tiger 10.4** to **macOS Tahoe 26**, using **one single EFI folder** that allows all supported Intel macOS versions to boot on the same computer. Work was a little bit harder than a desktop because a laptop have more peripherals. 
 
-Please note that **macOS Tahoe 26 support is currently limited**, especially regarding GPU acceleration. At the time of this update, **OpenCore Legacy Patcher has not yet been updated to fully support macOS Tahoe**, so graphics acceleration, sound and Wifi will not work until OCLP team release an update that supports macOS Tahoe.
+Please note that **macOS Tahoe 26 is actually not working with internal Wi-Fi AR9462 chip. OpenCore Legacy Patcher 3.0.0 Rc5** has solved graphics acceleration and ALC283 sound. Wi-Fi need additional patches and are out of OCLP scope, so be patient or use and external compatible USB Device.  
 
-This Hackintosh is also one of the most powerful machines capable of running **Mac OS X Tiger**, especially considering that version **10.4.4**, the first Intel release, was introduced in 2006, long before this 2015-era hardware existed. I noticed that Mac OS X 10.6 and earlier feel especially snappy and responsive on this system. I discover Mac OS X experience and the Aqua interface, at theses times I was a Windows user and Later a Linux user.
+This Hackintosh is also one of the most powerful machines capable of running **Mac OS X Tiger**, especially considering that version **10.4.4**, the first Intel release, was introduced in 2006, long before this 2015-era hardware existed. I noticed that Mac OS X 10.6 and earlier feel especially snappy and responsive on this system. I discover Mac OS X experience and the Aqua interface, at theses times I was a Windows user and Later a Linux user.  
 
 </br>
 
@@ -106,7 +106,7 @@ Should you find an error, or improve anything, be it in the config itself or in 
 
 ### i. Features
 
-- Same **hardware** configuration: No need to swap Wifi/Bluetooth module. All peripherals OOB Except HDD/SSD was swapped in 2020 and HDD was moved to external. 
+- Same **hardware** configuration: No need to swap Wi-Fi/Bluetooth module. All peripherals OOB Except HDD/SSD was swapped in 2020 and HDD was moved to external. 
 - Same **BIOS** configuration: No need to change BIOS configuration to run a specific macOS version.
 - Same **connectors**: No need to switch video output, LAN, USB to run a specific macOS version.
 - Same **bootloader**: No need to use different bootloader like Chameleon or Clover for older macOS versions. OpenCore covers all Intel macOS releases.
@@ -127,7 +127,7 @@ These are relevant components on my machine that may differ from yours, so keep 
 | Memory | 6 GB 1600 MHz DDR3 |
 | Audio | Realtek ALC283 |
 | Ethernet | Realtek RTL8111 |
-| Wifi | Atheros AR9462 (Combo with Bluetooth)|
+| Wi-Fi | Atheros AR9462 (Combo with Bluetooth)|
 | Bluetooth | Foxcon / Hon Hai 0489:e04e (AR3012) |
 | Keyborad | PS2 type |
 | Touchpad | PS2 Synaptic SYN1B7E|
@@ -145,7 +145,7 @@ This is an overview of the hardware compatibility status across all Intel-based 
 
 | macOS        | i3-4005U | AHCI SSD | iGPU 4400 | RTL8111 | ALC283 | AR3012  | AR9462  | RTL8111 |
 | :----------: | :------: | :------: | :-------: | :-----: | :----: | :-----: | :-----: | :-----: |
-| Tahoe         | ✅ | ✅ | 4️⃣ | ✅ | 4️⃣ | ✅ | 4️⃣ | ✅ |
+| Tahoe         | ✅ | ✅ | 4️⃣ | ✅ | 4️⃣ | ✅ | 5️⃣ | ✅ |
 | Sequoia       | ✅ | ✅ | 3️⃣ | ✅ | ✅ | ✅ | 3️⃣ | ✅ |
 | Sonoma        | ✅ | ✅ | 3️⃣ | ✅ | ✅ | ✅ | 3️⃣ | ✅ |
 | Ventura       | ✅ | ✅ | 3️⃣ | ✅ | ✅ | ✅ | 3️⃣ | ✅ |
@@ -170,9 +170,9 @@ This is an overview of the hardware compatibility status across all Intel-based 
 
 3️⃣ Install [OpenCore Legacy Patcher](https://github.com/dortania/OpenCore-Legacy-Patcher)  
 
-4️⃣ macOS Tahoe 26 boots, but GPU acceleration / Wifi / Audio are not working yet.
+4️⃣ Use Opencore Legacy patcher 3.0.0 RC5.
 
-5️⃣ Use a USB Wifi compatible device if need  
+5️⃣ Use a USB Wi-Fi compatible device if need  
 
 </br>
 
@@ -187,6 +187,8 @@ The beauty of the Intel 4th Gen Core Series is that it is old enough to run Mac 
 ### ii. Graphic Card
 
 I can't change the graphic card on the laptop, I had to keep the embedded Haswell iGPU.  
+Ventura to Sequoia : uses OCLP 2.4.1 : [OpenCore-Legacy-Patcher](https://github.com/dortania/OpenCore-Legacy-Patcher/releases)  
+Tahoe : uses OCLP 3.0.0 Rc5 : [OpenCore-Legacy-Patcher](https://github.com/dortania/OpenCore-Legacy-Patcher/releases)  
 
 </br>
 
@@ -210,7 +212,9 @@ It was a bit complicated to get my Ethernet (Realtek RTL8111) to work on all ver
 
 On-board audio Realtek ALC283:  
 - Mac Tiger to Lion: I had to rework a new FAT kext, see my repo : [VoodooHda](https://github.com/enigma131/VoodooHDA)  
-- Working on OS X Mountain Lion and later (to Sequoia) using `AppleALC` with layout-id 15 and `SSDT-HPET.aml`.  
+- Working on OS X Mountain Lion and later using `AppleALC` with layout-id 15 and `SSDT-HPET.aml`.  
+- Tahoe : use OCLP 3.0.0 Rc5 : [OpenCore-Legacy-Patcher](https://github.com/dortania/OpenCore-Legacy-Patcher/releases)  
+
 
 </br>
 
@@ -313,7 +317,7 @@ It should work and your Acer E5-571-30k3  should boot and operate correctly. **A
 | USB 2.0 / USB 3.0 | ✅ | `USBToolBox.kext` `UTBMap.kext` | Create your own UTBMap.kext using [dhinakg](https://github.com/USBToolBox/tool) |
 | Card Reader       | ✅ | `Sinetek-rtsx.kext` | [Sinetek-rtsx](https://github.com/enigma131/Sinetek-rtsx) |
 | PS2 devices       | ✅ | `ApplePS2SmartTouchPad.kext` `ApplePS2Controller.kext` `ApplePS2Keyboard.kext` | [ApplePS2SmartTouchPad](https://github.com/enigma131/ApplePS2SmartTouchPad) |
-| Wifi              | ✅ | `corecaptureElCap.kext` `IO80211ElCap.kext` `AirPortAtheros40.kext`  and patched kexts|   |
+| Wi-Fi             | ✅ | `corecaptureElCap.kext` `IO80211ElCap.kext` `AirPortAtheros40.kext`  and patched kexts|   |
 
 
 > #### Miscellaneous
@@ -335,8 +339,8 @@ It should work and your Acer E5-571-30k3  should boot and operate correctly. **A
 | -------------- | ------- |
 | OpenCore | 1.0.5 |
 | OpenCore Legacy Patcher | 2.4.1 |
-| macOS Tahoe | 26.7 (25G229) |
-| macOS Sequoia | 15.8 (24H23) |
+| macOS Tahoe | 26.7.2 (25G332) |
+| macOS Sequoia | 15.8.2 (24H23) |
 | macOS Sonoma | 14.8.9 (23J631) |
 | macOS Ventura | 13.7.8 (22H730) |
 | macOS Monterey | 12.7.6 (21H1320) |
@@ -372,7 +376,7 @@ Then we need to copy it to the USB installer, to the disk after installation, an
 | SSDT-PLUG | Allows for native CPU power management |
 | SSDT-HPET | Used for resolving IRQ conflicts (Fixing Audio issue with AppleALC) |
 | SSDT-PNLF | Used for Backlight Level Control |
-| SSDT-ARPT | Add ACPI name for WiFi Card, need for OCLP |
+| SSDT-ARPT | Add ACPI name for Wi-Fi Card, need for OCLP |
 | SSDT-SBUS-MCHC | Defines an MCHC and BUS0 device for SMBus compatibility SSDTTime |
 | SSDT-FNQ11Q12 | Remap Brightness PS2 Keys for ApplePS2Keyboard |
 
@@ -401,10 +405,10 @@ Then we need to copy it to the USB installer, to the disk after installation, an
 | Ath3kBTInjector| 1.0.0 | by zxystd, El Capitan to Big Sur|
 | BlueToolFixup | 2.7.2 | Used to enable USB Bluetooth dongle support on macOS Monterey and later |
 | AMFIPass | 1.4.1 | Used to enable OpenCore Legacy Patcher on macOS Big Sur and later |
-| corecaptureElCap | 1.0.4 | For wifi on Mojave through macOS Tahoe |
-| IO80211ElCap | 1110.26  | For wifi on Mojave through macOS Tahoe |
-| AirPortAtheros40 | 700.74.5 | For wifi on Mojave through macOS Tahoe |
-| WifiLocFix | 9.9.9 | countrycode 4 wifi |
+| corecaptureElCap | 1.0.4 | For Wi-Fi on Mojave through macOS Tahoe |
+| IO80211ElCap | 1110.26  | For Wi-Fi on Mojave through macOS Tahoe |
+| AirPortAtheros40 | 700.74.5 | For Wi-Fi on Mojave through macOS Sequoia |
+| WifiLocFix | 9.9.9 | countrycode 4 Wi-Fi |
 | ApplePS2SmartTouchPad | 4.6.9 | Fat compiled version, works from Tiger to Tahoe |
 | ApplePS2Controller | 4.6.9 | Fat compiled version, works from Tiger to Tahoe |
 | ApplePS2Keyboard | 4.6.9 | Fat compiled version, works from Tiger to Tahoe |
@@ -508,7 +512,7 @@ Settings for Audio ALC 283 and VoodooHDA.
 | model                    | 8 Series HD Audio Controller   | `STRING`  |
 
 
-Settings for Wifi Atheros AR9462.  
+Settings for Wi-Fi Atheros AR9462.  
 IOName spoofing for Opencore Legacy Patcher  
 
 #### PciRoot(0x0)/Pci(0x1C,0x3)/Pci(0x0,0x0) 
@@ -981,7 +985,7 @@ The following Quirks are used:
 - [cholonam](https://github.com/cholonam) for [Sinetek-rtsx](https://github.com/cholonam/Sinetek-rtsx) 
 - [HJebbour](https://github.com/HJebbour) for [Original Desktop work](https://github.com/HJebbour/HP-ProDesk-400-G1-Hackintosh-every-macOS)
 - [sebasrock156](https://github.com/sebasrock156) for [Original Laptop work](https://github.com/sebasrock156/Acer-E5-572-TMP246-OpenCore)
-- Chunnann at [insanelymac - LAN and Wireless](https://www.insanelymac.com/forum/topic/312045-atheros-wireless-driver-os-x-101112-for-unsupported-cards/?do=findComment&comment=2509900) for hes original work at Wifi kext patches  
+- Chunnann at [insanelymac - LAN and Wireless](https://www.insanelymac.com/forum/topic/312045-atheros-wireless-driver-os-x-101112-for-unsupported-cards/?do=findComment&comment=2509900) for hes original work at Wi-Fi kext patches  
 - All people at [insanelymac](https://www.insanelymac.com/forum/) for their advice and help
 - And every other contributor
 
@@ -1916,7 +1920,7 @@ We need to patch the GPU to have graphics acceleration in macOS Monterey, we wil
 
 - Click on `Post-Install Root Patch` and then click on `Start Root Patching`.
 
-- You should benefit from graphics acceleration after restarting your computer.
+- You should benefit from and Wi-Fi after restarting your computer.
 
 </details>
 
@@ -1967,7 +1971,7 @@ We need to patch the GPU to have graphics acceleration in macOS Ventura, we will
 
 - Click on `Post-Install Root Patch` and then click on `Start Root Patching`.
 
-- You should benefit from graphics acceleration after restarting your computer.
+- You should benefit from graphics acceleration and Wi-Fi after restarting your computer.
 
 </details>
 
@@ -2018,12 +2022,12 @@ Now we need to patch the GPU in order to have graphics acceleration in macOS Son
 
 - Click on `Post-Install Root Patch` and then click on `Start Root Patching`.
 
-- You should benefit from graphics acceleration after restarting your computer.
+- You should benefit from graphics acceleration and Wi-Fi after restarting your computer.
 
 </details>
 
 <details>
-<summary><strong>macOS Sequoia (15.8)</strong></summary>
+<summary><strong>macOS Sequoia (15.8.2)</strong></summary>
 
 </br>
 
@@ -2069,12 +2073,12 @@ Now we need to patch the GPU in order to have graphics acceleration in macOS Seq
 
 - Click on `Post-Install Root Patch` and then click on `Start Root Patching`.
 
-- You should benefit from graphics acceleration after restarting your computer.
+- You should benefit from graphics acceleration and Wi-Fi after restarting your computer.
 
 </details>
 
 <details>
-<summary><strong>macOS Tahoe (26.7)</strong></summary>
+<summary><strong>macOS Tahoe (26.7.2)</strong></summary>
 
 </br>
 
@@ -2086,7 +2090,7 @@ You will find below the steps on how to proceed.
 
 - [gibMacOS](https://github.com/corpnewt/gibMacOS)
 - [Create a bootable installer for macOS](https://support.apple.com/en-us/101578) provided by Apple.
-- [OCLP-Plus (Tahoe Patch Set)](https://github.com/YBronst/OCLP-Plus)
+- [OpenCore Legacy Patcher 3.0.0 Rc5](https://dortania.github.io/OpenCore-Legacy-Patcher/)
 
 #### Setting up the installer
 
@@ -2112,7 +2116,17 @@ If the installation fails, set the SMBIOS to `MacBookPro16,1`. After the install
 
 - Install all available updates using "Software Update" in System Settings.
 
-GPU acceleration is not available yet. Install [OCLP Plus](https://github.com/YBronst/OCLP-Plus) to get proper display resolution.
+Now we need to patch the GPU in order to have graphics acceleration in macOS Sonoma, we will use [OpenCore Legacy Patcher 3.0.0 Rc5](https://github.com/dortania/OpenCore-Legacy-Patcher/) for that.
+
+- Download the latest version of [OpenCore Legacy Patcher 3.0.0 Rc5](https://github.com/dortania/OpenCore-Legacy-Patcher/releases).
+
+- Open the `OpenCore-Patcher.app`
+
+- Click on `Post-Install Root Patch` and then click on `Start Root Patching`.
+
+- You should benefit from graphics acceleration and audio after restarting your computer.
+
+- Internal Wi-Fi is not available at this time. Use an Usb Wi-Fi device if need.
 
 </details>
 
