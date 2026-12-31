@@ -4,11 +4,11 @@ V1.0.0 original version by Dortania https://github.com/dortania/OpenCore-Legacy-
 V2.0.0 = V1.0.0 + AR9462 patches and table by me, did not connect
 V1.0.1 Modified version by Dortania https://github.com/dortania/OpenCore-Legacy-Patcher/blob/main/payloads/Kexts/Wifi/AirPortAtheros40-Tahoe-v1.0.1.zip
 V2.0.1 = V1.0.1 + AR9462 patches and table by me, did not connect
-V1.0.2 Modified version By Bridgpatcher  https://github.com/bridgepatcher/BridgePatcher/pull/1268   
+V1.0.2 Modified version By Bridgpatcher  https://github.com/bridgepatcher/BridgePatcher/pull/1156     
 V2.0.2 = V1.0.2 + AR9462 patches and table by me, did connect but disconnect after arround 30 seconds
 V1.0.3 Modified version By Bridgpatcher  https://github.com/bridgepatcher/BridgePatcher/commit/fdda8c23cd3545ee221455f7fd943050084d27a0
 V2.0.3 = V1.0.3 + AR9462 patches and table by me, did connect but disconnect after arround 30 seconds
-V2.0.4 - V2.0.3 + below adaptations :  works
+V2.0.4 = V2.0.3 + below adaptations :  works
 
 Delta V2.0.4 / 2.0.3 :
 
