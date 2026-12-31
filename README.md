@@ -5,14 +5,14 @@ OpenCore-based EFI for Acer E5-571-30k3 (Haswell)
 
 **Status: Fully Working | Stable**
 
-[![OpenCore](https://img.shields.io/badge/OpenCore-1.0.5-blue.svg)](https://github.com/acidanthera/OpenCorePkg/releases/tag/1.0.5)
+[![OpenCore](https://img.shields.io/badge/OpenCore-1.0.6-blue.svg)](https://github.com/acidanthera/OpenCorePkg/releases/tag/1.0.6)
 
 [![Model](https://img.shields.io/badge/Model-Acer%20E5%20571-lightgrey)](https://www.acer.com/fr-fr/support/product-support/Aspire_E5-571)
 
-[![macOS](https://img.shields.io/badge/macOS-Tahoe%2026.3.2-1a4c9f.svg)](https://www.apple.com/os/macos/)
-[![macOS](https://img.shields.io/badge/macOS-Sequoia%2015.0.1-e49865.svg)](https://www.apple.com/macos/macos-sequoia/)
-[![macOS](https://img.shields.io/badge/macOS-Sonoma%2014.7-a5ca4b.svg)](https://web.archive.org/web/20230926190522/https://www.apple.com/macos/sonoma/)
-[![macOS](https://img.shields.io/badge/macOS-Ventura%2013.7-f58627.svg)](https://web.archive.org/web/20230925214840/https://www.apple.com/macos/ventura/)
+[![macOS](https://img.shields.io/badge/macOS-Tahoe%2026.7.5-1a4c9f.svg)](https://www.apple.com/os/macos/)
+[![macOS](https://img.shields.io/badge/macOS-Sequoia%2015.8.5-e49865.svg)](https://www.apple.com/macos/macos-sequoia/)
+[![macOS](https://img.shields.io/badge/macOS-Sonoma%2014.8.9-a5ca4b.svg)](https://web.archive.org/web/20230926190522/https://www.apple.com/macos/sonoma/)
+[![macOS](https://img.shields.io/badge/macOS-Ventura%2013.7.8-f58627.svg)](https://web.archive.org/web/20230925214840/https://www.apple.com/macos/ventura/)
 [![macOS](https://img.shields.io/badge/macOS-Monterey%2012.7.6-9a16d0.svg)](https://web.archive.org/web/20211025225955/https://www.apple.com/macos/monterey/)
 [![macOS](https://img.shields.io/badge/macOS-Big%20Sur%2011.7.10-6d6835.svg)](https://web.archive.org/web/20211018064504/https://www.apple.com/macos/big-sur/)
 [![macOS](https://img.shields.io/badge/macOS-Catalina%2010.15.7-65627e.svg)](https://web.archive.org/web/20201109035708/http://www.apple.com/macos/catalina/)
@@ -80,9 +80,7 @@ I was inspired to create this project while preparing macOS installers, from **M
 
 I still wanted to test older Mac OS X versions, then I found this [repository](https://github.com/HJebbour/HP-ProDesk-400-G1-Hackintosh-every-macOS/) about running all Intel-based macOS releases on a single computer. That project motivated me to try something similar, I had a suitable machine available: an **Acer E5-571-30k3** based on Haswell hardware.  
 
-From that point, the real fun began. The goal was to build a Hackintosh capable of running every Intel-based Mac OS X and macOS version, from **Mac OS X Tiger 10.4** to **macOS Tahoe 26**, using **one single EFI folder** that allows all supported Intel macOS versions to boot on the same computer. Work was a little bit harder than a desktop because a laptop have more peripherals. 
-
-Please note that **macOS Tahoe 26 is actually not working with internal Wi-Fi AR9462 chip. OpenCore Legacy Patcher 3.0.0 Rc5** has solved graphics acceleration and ALC283 sound. Wi-Fi need additional patches and are out of OCLP scope, so be patient or use and external compatible USB Device.  
+From that point, the real fun began. The goal was to build a Hackintosh capable of running every Intel-based Mac OS X and macOS version, from **Mac OS X Tiger 10.4** to **macOS Tahoe 26**, using **one single EFI folder** that allows all supported Intel macOS versions to boot on the same computer. Work was a little bit harder than a desktop because a laptop have more peripherals.   
 
 This Hackintosh is also one of the most powerful machines capable of running **Mac OS X Tiger**, especially considering that version **10.4.4**, the first Intel release, was introduced in 2006, long before this 2015-era hardware existed. I noticed that Mac OS X 10.6 and earlier feel especially snappy and responsive on this system. I discover Mac OS X experience and the Aqua interface, at theses times I was a Windows user and Later a Linux user.  
 
@@ -145,7 +143,7 @@ This is an overview of the hardware compatibility status across all Intel-based 
 
 | macOS        | i3-4005U | AHCI SSD | iGPU 4400 | RTL8111 | ALC283 | AR3012  | AR9462  | RTL8111 |
 | :----------: | :------: | :------: | :-------: | :-----: | :----: | :-----: | :-----: | :-----: |
-| Tahoe         | ✅ | ✅ | 4️⃣ | ✅ | 4️⃣ | ✅ | 5️⃣ | ✅ |
+| Tahoe         | ✅ | ✅ | 4️⃣ | ✅ | 4️⃣ | ✅ | 4️⃣ | ✅ |
 | Sequoia       | ✅ | ✅ | 3️⃣ | ✅ | ✅ | ✅ | 3️⃣ | ✅ |
 | Sonoma        | ✅ | ✅ | 3️⃣ | ✅ | ✅ | ✅ | 3️⃣ | ✅ |
 | Ventura       | ✅ | ✅ | 3️⃣ | ✅ | ✅ | ✅ | 3️⃣ | ✅ |
@@ -180,7 +178,7 @@ This is an overview of the hardware compatibility status across all Intel-based 
 
 ### i. Processor
 
-The beauty of the Intel 4th Gen Core Series is that it is old enough to run Mac OS X Tiger 10.4 and recent enough to run macOS Sequoia natively. However, you will need a custom kernel in Mac OS X Tiger 10.4, and spoof CPUID to Nehalem for Mac OS X Tiger 10.4 to Lion 10.7.  
+The beauty of the Intel 4th Gen Core Series is that it is old enough to run Mac OS X Tiger 10.4 and recent enough to run macOS Tahoe natively. However, you will need a custom kernel in Mac OS X Tiger 10.4, and spoof CPUID to Nehalem for Mac OS X Tiger 10.4 to Lion 10.7.  
 
 </br>
 
@@ -233,9 +231,10 @@ Embedded internal AR3012 Usb device:
 Embedded internal AR9462 Pcie device:  
 - Mac OS X Tiger and Leopard: no kext, use external USB compatible device if need.  
 - Snow Leopard to High Sierra: replace patched binary + info.plist in /S/L/E + rewrite Kexts cache, see [Wifi.zip](Wifi/Wifi.zip) and relevant Post-Installation sections.  
-- Mojave to Sequoia uses kexts: `corecaptureElCap + IO80211ElCap.kext + AirPortAtheros40.kext`  
+- Mojave to Tahoe uses kexts: `corecaptureElCap + IO80211ElCap.kext + AirPortAtheros40.kext`  
+- Tahoe uses a special kext `AirPortAtheros40-Tahoe.kext` rewrittent from [Bridgepatcher Fork](https://github.com/bridgepatcher/BridgePatcher/commit/fdda8c23cd3545ee221455f7fd943050084d27a0). [Modification history](Wifi/AirportAtheros40-Tahoe-History.txt)  
 - Monterey to Sequoia : uses OCLP 2.4.1 : [OpenCore-Legacy-Patcher](https://github.com/dortania/OpenCore-Legacy-Patcher/releases)  
-- Tahoe: no solution yet.  
+- Tahoe : use OCLP 3.0.0 Rc5 : [OpenCore-Legacy-Patcher](https://github.com/dortania/OpenCore-Legacy-Patcher/releases)  
 
 </br>
 
@@ -298,7 +297,7 @@ It should work and your Acer E5-571-30k3  should boot and operate correctly. **A
 | Feature                              | Status | Dependency          | Remarks                      |
 | :----------------------------------- | ------ | ------------------- | ---------------------------- |
 | Full Graphics Accleration            | ✅ | `WhateverGreen.kext` | OCLP is need from Ventura to Tahoe and no graphic accel from Tiger to ML |
-| Audio Output (Front/Back)            | ✅ | `SSDT-HPET.aml`, `AppleALC.kext` with Layout ID = 15 and `VoodooHDA-FAT.kext` |  |
+| Audio Output (Front/Back)            | ✅ | `SSDT-HPET.aml`, `AppleALC.kext` with Layout ID = 15 and `VoodooHDA-FAT.kext` | OCLP is need for Tahoe |
 | Audio Input (Front/Back)             | ✅ | `SSDT-HPET.aml`, `AppleALC.kext` with Layout ID = 15 and `VoodooHDA-FAT.kext` |  |
 | Internal Speaker                     | ✅ | `SSDT-HPET.aml`, `AppleALC.kext` with Layout ID = 15 and `VoodooHDA-FAT.kext` |  |
 | Automatic Headphone Output Switching | ✅ | `SSDT-HPET.aml`, `AppleALC.kext` with Layout ID = 15 and `VoodooHDA-FAT.kext` |  |
@@ -317,7 +316,7 @@ It should work and your Acer E5-571-30k3  should boot and operate correctly. **A
 | USB 2.0 / USB 3.0 | ✅ | `USBToolBox.kext` `UTBMap.kext` | Create your own UTBMap.kext using [dhinakg](https://github.com/USBToolBox/tool) |
 | Card Reader       | ✅ | `Sinetek-rtsx.kext` | [Sinetek-rtsx](https://github.com/enigma131/Sinetek-rtsx) |
 | PS2 devices       | ✅ | `ApplePS2SmartTouchPad.kext` `ApplePS2Controller.kext` `ApplePS2Keyboard.kext` | [ApplePS2SmartTouchPad](https://github.com/enigma131/ApplePS2SmartTouchPad) |
-| Wi-Fi             | ✅ | `corecaptureElCap.kext` `IO80211ElCap.kext` `AirPortAtheros40.kext`  and patched kexts|   |
+| Wi-Fi             | ✅ | `corecaptureElCap.kext` `IO80211ElCap.kext` `AirPortAtheros40.kext` `AirPortAtheros40-Tahoe.kext` and patched kexts| OCLP is need from Monterey+ |
 
 
 > #### Miscellaneous
@@ -337,10 +336,11 @@ It should work and your Acer E5-571-30k3  should boot and operate correctly. **A
 
 | Component      | Version |
 | -------------- | ------- |
-| OpenCore | 1.0.5 |
+| OpenCore | 1.0.6 |
 | OpenCore Legacy Patcher | 2.4.1 |
-| macOS Tahoe | 26.7.2 (25G332) |
-| macOS Sequoia | 15.8.2 (24H23) |
+| OpenCore Legacy Patcher | 3.0.0 RC5 |
+| macOS Tahoe | 26.7.5 (25G450) |
+| macOS Sequoia | 15.8.5 (24H350) |
 | macOS Sonoma | 14.8.9 (23J631) |
 | macOS Ventura | 13.7.8 (22H730) |
 | macOS Monterey | 12.7.6 (21H1320) |
@@ -408,6 +408,7 @@ Then we need to copy it to the USB installer, to the disk after installation, an
 | corecaptureElCap | 1.0.4 | For Wi-Fi on Mojave through macOS Tahoe |
 | IO80211ElCap | 1110.26  | For Wi-Fi on Mojave through macOS Tahoe |
 | AirPortAtheros40 | 700.74.5 | For Wi-Fi on Mojave through macOS Sequoia |
+| AirPortAtheros40-Tahoe | 2.0.4 | For Wi-Fi on Tahoe |
 | WifiLocFix | 9.9.9 | countrycode 4 Wi-Fi |
 | ApplePS2SmartTouchPad | 4.6.9 | Fat compiled version, works from Tiger to Tahoe |
 | ApplePS2Controller | 4.6.9 | Fat compiled version, works from Tiger to Tahoe |
@@ -422,10 +423,10 @@ Then we need to copy it to the USB installer, to the disk after installation, an
 
 |     Driver      | Version           | Description       |
 | --------------- | ----------------- | ----------------- |
-| OpenRuntime | OpenCorePkg 1.0.5 | Essentiel to patch boot.efi for NVRAM fixes |
-| OpenCanopy | OpenCorePkg 1.0.5 | Enable graphical boot picker |
-| HfsPlus | OpenCorePkg 1.0.5 | Required to see HFS volumes (macOS Installers and Recovery partitions |
-| ResetNvramEntry | OpenCorePkg 1.0.5 | Allow to reset NVRAM from boot picker |
+| OpenRuntime | OpenCorePkg 1.0.6 | Essential to patch boot.efi for NVRAM fixes |
+| OpenCanopy | OpenCorePkg 1.0.6 | Enable graphical boot picker |
+| HfsPlus | OpenCorePkg 1.0.6 | Required to see HFS volumes (macOS Installers and Recovery partitions |
+| ResetNvramEntry | OpenCorePkg 1.0.6 | Allow to reset NVRAM from boot picker |
 
 </br>
 
@@ -577,7 +578,8 @@ Please refer to the [Kernel Support Table](https://dortania.github.io/OpenCore-I
 | x86_64 | AMFIPass.kext                | 22.0      |           |
 | x86_64 | corecaptureElCap.kext        | 18.0      |           |
 | x86_64 | IO80211ElCap.kext            | 18.0      |           |
-| x86_64 | AirPortAtheros40.kext        | 18.0      |           |
+| x86_64 | AirPortAtheros40.kext        | 18.0      | 24.99     |
+| x86_64 | AirPortAtheros40-Tahoe.kext  | 25.0      |           |
 | x86_64 | WifiLocFix.kext              | 10.0      |           |
 | Any    | ApplePS2SmartTouchPad.kext   |           |           |
 | Any    | ApplePS2Controller.kext      |           |           |
@@ -986,6 +988,7 @@ The following Quirks are used:
 - [HJebbour](https://github.com/HJebbour) for [Original Desktop work](https://github.com/HJebbour/HP-ProDesk-400-G1-Hackintosh-every-macOS)
 - [sebasrock156](https://github.com/sebasrock156) for [Original Laptop work](https://github.com/sebasrock156/Acer-E5-572-TMP246-OpenCore)
 - Chunnann at [insanelymac - LAN and Wireless](https://www.insanelymac.com/forum/topic/312045-atheros-wireless-driver-os-x-101112-for-unsupported-cards/?do=findComment&comment=2509900) for hes original work at Wi-Fi kext patches  
+- [Bridegepatcher](https://github.com/bridgepatcher/BridgePatcher/) for original work at Wi-Fi for Tahoe
 - All people at [insanelymac](https://www.insanelymac.com/forum/) for their advice and help
 - And every other contributor
 
@@ -2027,7 +2030,7 @@ Now we need to patch the GPU in order to have graphics acceleration in macOS Son
 </details>
 
 <details>
-<summary><strong>macOS Sequoia (15.8.2)</strong></summary>
+<summary><strong>macOS Sequoia (15.8.5)</strong></summary>
 
 </br>
 
@@ -2078,7 +2081,7 @@ Now we need to patch the GPU in order to have graphics acceleration in macOS Seq
 </details>
 
 <details>
-<summary><strong>macOS Tahoe (26.7.2)</strong></summary>
+<summary><strong>macOS Tahoe (26.7.5)</strong></summary>
 
 </br>
 
@@ -2138,7 +2141,7 @@ Now we need to patch the GPU in order to have graphics acceleration and sound in
 
 This project took some months to complete. During that time, I've search about existing kexts for the laptop. I had to recompile lots of kexts for old an more recent MacOs. Now finally I fine tune the chosen Haswell-based Laptop until it could boot and run every Intel-based Mac OS X and macOS version from **Mac OS X Tiger 10.4** to **macOS Tahoe 26**.
 
-The main goal of this project was not practicality, but curiosity, experimentation, and fun. I wanted to take on a new challenge in the Hackintosh world and see how far I could push a single machine with one EFI folder. I was lucky to have a compatible Laptop. Recompiling kexts for old MacOs and Bluetoolfixup patchs for Monterey+ was the hardest task.
+The main goal of this project was not practicality, but curiosity, experimentation, and fun. I wanted to take on a new challenge in the Hackintosh world and see how far I could push a single machine with one EFI folder. I was lucky to have a compatible Laptop. Recompiling kexts for old MacOs, Bluetoolfixup patchs for Monterey+ and Tahoe Wifi kext patches was the hardests tasks.
 
 This is not a project I would recommend to everyone. It requires patience, a lot of trial and error, and the willingness to troubleshoot unusual issues across many different macOS generations. 
 
