@@ -6,17 +6,24 @@ V1.0.1 Modified version by Dortania https://github.com/dortania/OpenCore-Legacy-
 V2.0.1 = V1.0.1 + AR9462 patches and table by me, did not connect
 V1.0.2 Modified version By Bridgpatcher  https://github.com/bridgepatcher/BridgePatcher/pull/1156     
 V2.0.2 = V1.0.2 + AR9462 patches and table by me, did connect but disconnect after arround 30 seconds
-V1.0.3 Modified version By Bridgpatcher  https://github.com/bridgepatcher/BridgePatcher/commit/fdda8c23cd3545ee221455f7fd943050084d27a0
+V1.0.3 Modified version By Bridgpatcher  https://github.com/bridgepatcher/BridgePatcher/pull/1268 (or /1237) 
 V2.0.3 = V1.0.3 + AR9462 patches and table by me, did connect but disconnect after arround 30 seconds
-V2.0.4 = V2.0.3 + below adaptations :  works
+V2.0.4 = V2.0.3 + below patches :  works
 
 Delta V2.0.4 / 2.0.3 :
 
-Boths _ath_tx_cfend_init and _ath_tx_paprd_init was using the ___wbuf_map_single allocation routine, can't be used at Tahoe on my machine 
-without maxmem=4096.
-Corrected with adapted routines using _OS_MALLOC_CONSISTENT like other routines fom V1.0.2 / V1.0.3 (was missing for original Macs?)
+At E59F4 _ar9300GetCapability 0 type 0x67 reacts for my Ar9462 device revision, and it initialize te TX PAPRD and use ___wbuf_map_single, 
+it has to be patched because it can't work without maxmem=4096 in boot-args or you get deconnexion after 30 seconds.
+
+At E05AF _ar9300GetCapability 0 type 0x5B had no succes for my Ar9462 device revision, and _ath_tx_cfend_init finish with "No support for CFEND".
+
+I've decided to patch boths _ath_tx_cfend_init and _ath_tx_paprd_init in case other Ar946x devices/revisions is type 0x5B capable.
+Corrected with adapted routines using _OS_MALLOC_CONSISTENT like other routines fom V1.0.2 / V1.0.3.
+
+Please not there are remaining unremplaced ___wbuf_map_single routines, it concerns Wi-Fi sharing (hot spot) fonctionnality, I didn't try if
+it can work for latests MacOS versions and Ar946x Devices.
 
 Note concerning IO80211ElCap.kext:
-Use IO80211ElCap-v2.0.2.zip from Bridgpatcher repository if you need wpa3 to your internet box.
-
+Use IO80211ElCap-v2.0.2.zip from Bridgpatcher repository if you need wpa3 security for your internet box.
+zips here :https://github.com/bridgepatcher/BridgePatcher/commit/fdda8c23cd3545ee221455f7fd943050084d27a0
 
